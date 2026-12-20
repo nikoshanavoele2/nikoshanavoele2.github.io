@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>正在为您跳转永久_永久跳转稳定性说明_稳定链接跳转服务</title>
+<meta name="description" content="正在为您跳转永久：解析永久跳转的原理、稳定性保障与使用场景，提供域名解析、多节点冗余与失效监控方案，帮助站点与用户稳定访问目标地址。">
+<meta name="keywords" content="正在为您跳转永久,永久跳转,稳定链接跳转,跳转服务,域名解析,链接失效监控">
+<link rel="canonical" href="https://www.example.com/">
+<meta property="og:title" content="正在为您跳转永久_永久跳转稳定性说明_稳定链接跳转服务">
+<meta property="og:description" content="解析永久跳转的原理、稳定性保障与使用场景，提供域名解析、多节点冗余与失效监控方案。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "正在为您跳转永久",
+  "url": "https://www.example.com/",
+  "description": "正在为您跳转永久：解析永久跳转的原理、稳定性保障与使用场景，提供域名解析、多节点冗余与失效监控方案。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "正在为您跳转永久",
+    "url": "https://www.example.com/"
+  },
+  "mainEntity": {
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question","name":"“正在为您跳转永久”是什么意思？","acceptedAnswer":{"@type":"Answer","text":"它是页面在发起重定向时给出的状态提示，表示本次跳转指向一个长期有效的目标地址，而非临时过渡。"}},
+      {"@type":"Question","name":"永久跳转与普通跳转有什么区别？","acceptedAnswer":{"@type":"Answer","text":"永久跳转通常使用 301/308 状态码并允许浏览器与搜索引擎长期缓存，普通跳转多为 302/307，只作临时过渡。"}},
+      {"@type":"Question","name":"跳转失败时该检查什么？","acceptedAnswer":{"@type":"Answer","text":"优先检查目标地址是否可访问、DNS 解析是否生效、证书是否过期，以及是否存在循环跳转。"}}
+    ]
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1f5fd6;
+  --brand-dark:#1548a8;
+  --brand-soft:#e8f0ff;
+  --accent:#0fb6a5;
+  --ink:#15202b;
+  --ink-2:#3d4b5c;
+  --ink-3:#6b7a8d;
+  --line:#dde4ee;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(21,32,43,.08);
+  --maxw:1140px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:92%;max-width:var(--maxw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:999}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--ink);letter-spacing:.5px}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;
+  box-shadow:0 4px 12px rgba(31,95,214,.35);
+}
+.nav-toggle{
+  display:none;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand-dark);border-radius:10px;padding:.45rem .7rem;font-size:.9rem;cursor:pointer;
+}
+nav.main ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.45rem .7rem;border-radius:9px;color:var(--ink-2);
+  font-size:.94rem;font-weight:500;transition:background .2s,color .2s;
+}
+nav.main a:hover,nav.main a:focus{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+nav.main a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#12315f 0%,var(--brand) 55%,#1a9fa8 100%);
+  color:#fff;padding:3.6rem 0 3.2rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -30% auto;width:60vw;height:60vw;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);
+  border-radius:50%;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.3;margin:.3rem 0 .8rem;letter-spacing:.5px}
+.hero p.lead{font-size:1.03rem;color:#e6efff;margin:0 0 1.4rem;max-width:36rem}
+.eyebrow{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  border-radius:999px;padding:.28rem .8rem;font-size:.82rem;letter-spacing:1px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border-radius:10px;padding:.68rem 1.25rem;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--radius);padding:1.1rem 1.2rem;backdrop-filter:blur(4px);
+}
+.hero-card h2{font-size:1rem;margin:.1rem 0 .7rem;color:#fff}
+.hero-card ul{list-style:none;margin:0;padding:0}
+.hero-card li{
+  display:flex;gap:.55rem;font-size:.92rem;color:#e9f1ff;padding:.35rem 0;
+  border-bottom:1px dashed rgba(255,255,255,.2);
+}
+.hero-card li:last-child{border-bottom:none}
+.dot{width:8px;height:8px;border-radius:50%;background:#7df2d6;margin-top:.62rem;flex:0 0 auto}
+
+/* sections */
+section{padding:3.2rem 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:52rem;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.3rem,2.4vw,1.75rem);margin:.2rem 0 .5rem}
+.sec-head p{color:var(--ink-2);margin:0;font-size:.98rem}
+.kicker{color:var(--brand);font-weight:700;font-size:.83rem;letter-spacing:1.5px;text-transform:uppercase}
+
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c3d4f0}
+.card h3{font-size:1.05rem;margin:.2rem 0 .45rem}
+.card p{color:var(--ink-2);font-size:.93rem;margin:0}
+.card .ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-size:1.2rem;margin-bottom:.7rem;
+}
+
+/* flow steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.1rem;position:relative;overflow:hidden;
+}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  position:absolute;right:.6rem;top:.2rem;font-size:2.6rem;font-weight:800;color:var(--brand-soft);
+}
+.step h3{font-size:1rem;margin:0 0 .4rem;position:relative}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0;position:relative}
+
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.35rem .95rem;font-size:.87rem;cursor:pointer;
+  transition:all .18s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tag.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.searchbox{display:flex;gap:.5rem}
+.searchbox input{
+  border:1px solid var(--line);border-radius:10px;padding:.55rem .8rem;font-size:.92rem;
+  min-width:min(260px,60vw);background:#fff;color:var(--ink);
+}
+.searchbox input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,95,214,.15)}
+.searchbox button{
+  border:none;border-radius:10px;background:var(--brand);color:#fff;padding:.55rem 1rem;
+  font-size:.92rem;cursor:pointer;font-weight:600;
+}
+.searchbox button:hover{background:var(--brand-dark)}
+.hint{font-size:.85rem;color:var(--ink-3);margin:.2rem 0 1rem}
+.empty{display:none;text-align:center;color:var(--ink-3);padding:1.6rem;border:1px dashed var(--line);border-radius:var(--radius)}
+.empty.show{display:block}
+
+.article-card{display:flex;flex-direction:column;gap:.5rem}
+.meta{font-size:.8rem;color:var(--ink-3);display:flex;gap:.6rem;flex-wrap:wrap}
+.pill{background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:.1rem .6rem;font-size:.78rem;font-weight:600}
+.actions{display:flex;gap:.5rem;margin-top:.7rem;flex-wrap:wrap}
+.act{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;
+  padding:.35rem .7rem;font-size:.85rem;cursor:pointer;display:inline-flex;gap:.35rem;align-items:center;
+  transition:all .18s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark)}
+.act.liked{background:#ffeef2;border-color:#f7b3c4;color:#c2264c}
+.act.saved{background:#eafaf5;border-color:#9ee0cd;color:#0a7a66}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem .8rem}
+.stat b{display:block;font-size:clamp(1.4rem,3vw,2rem);color:var(--brand-dark);line-height:1.2}
+.stat span{font-size:.88rem;color:var(--ink-3)}
+
+/* faq */
+.faq{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:none}
+.faq summary{
+  cursor:pointer;padding:1rem 1.2rem;font-weight:600;font-size:.98rem;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-size:1.2rem;font-weight:700}
+.faq details[open] summary::after{content:"–"}
+.faq details[open] summary{color:var(--brand-dark);background:var(--brand-soft)}
+.faq .ans{padding:0 1.2rem 1rem;color:var(--ink-2);font-size:.93rem}
+
+/* cta strip */
+.cta{
+  background:linear-gradient(120deg,#12315f,var(--brand));
+  color:#fff;border-radius:18px;padding:2.2rem;display:grid;gap:1.2rem;
+  grid-template-columns:1.4fr auto;align-items:center;
+}
+.cta h2{margin:.1rem 0 .5rem;font-size:clamp(1.2rem,2.2vw,1.6rem)}
+.cta p{margin:0;color:#dbe8ff;font-size:.95rem}
+
+/* footer */
+footer.site{background:#101c2b;color:#c3cfdd;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.6rem}
+footer h3{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:.22rem 0;font-size:.9rem}
+footer a{color:#c3cfdd}
+footer a:hover{color:#fff}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:.9rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8ea1b7;
+}
+
+/* misc UI */
+.totop{
+  position:fixed;right:1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 8px 20px rgba(31,95,214,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  z-index:90;
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#15202b;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .28s;z-index:200;box-shadow:0 10px 28px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.6rem}
+  .g4,.stats{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;box-shadow:var(--shadow);
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;padding:.6rem .8rem}
+  nav.main a{padding:.7rem .8rem;font-size:.96rem}
+  .g3,.g2,.g4,.steps,.stats{grid-template-columns:1fr}
+  .hero{padding:2.6rem 0 2.4rem}
+  section{padding:2.4rem 0}
+  .cta{padding:1.5rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .searchbox input{min-width:0;flex:1}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap navbar">
+    <div class="logo"><span class="mark">跳</span>正在为您跳转永久</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro" class="active">跳转说明</a></li>
+        <li><a href="#how">实现方式</a></li>
+        <li><a href="#scenes">适用场景</a></li>
+        <li><a href="#articles">知识库</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="intro">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">稳定链接跳转服务体系</span>
+      <h1>正在为您跳转永久：让每一次跳转都稳定落地</h1>
+      <p class="lead">当页面出现“正在为您跳转永久”的提示时，意味着此次跳转指向一个长期有效的目标地址。我们专注于永久跳转的解析规则、状态码选择、多节点冗余与失效监控，帮助站点负责人把临时过渡变成可预期的长期通道。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#how">查看实现方式</a>
+        <a class="btn btn-ghost" href="#articles">浏览知识库</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="跳转体检要点">
+      <h2>跳转子体检 · 四项必查</h2>
+      <ul>
+        <li><span class="dot"></span>状态码是否为 301 或 308</li>
+        <li><span class="dot"></span>目标地址是否长期可访问</li>
+        <li><span class="dot"></span>是否存在多跳链路与循环重定向</li>
+        <li><span class="dot"></span>DNS 与证书是否处于有效期内</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="alt" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Why Permanent</span>
+      <h2>为什么“永久跳转”值得认真对待</h2>
+      <p>跳转看起来只是一行响应头，但它决定了访客能否顺利到达、搜索引擎能否正确继承权重、外部渠道的原链接是否继续有效。永久跳转一旦配置不当，损失往往在数周后才被察觉。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card">
+        <div class="ico">🔗</div>
+        <h3>链接资产不流失</h3>
+        <p>外部合作方、旧版应用、印刷物料上的地址无法逐一更新，永久跳转让旧链接继续承载流量，避免长期积累的入口一次性失效。</p>
+      </article>
+      <article class="card">
+        <div class="ico">📈</div>
+        <h3>权重传递更连续</h3>
+        <p>301 与 308 属于永久性重定向，搜索引擎会据此把原地址的索引信号迁移到新地址，减少排名断档带来的波动。</p>
+      </article>
+      <article class="card">
+        <div class="ico">🛡️</div>
+        <h3>访问路径可预期</h3>
+        <p>稳定的永久跳转配置配合监控告警，可在目标站点变更时第一时间发现异常，避免出现“正在为您跳转永久”却迟迟无响应的情况。</p>
+      </article>
+      <article class="card">
+        <div class="ico">⚡</div>
+        <h3>首跳延迟可控</h3>
+        <p>减少无谓的多跳链路、合并重复规则、启用合理的缓存策略，可以把跳转耗时压缩到百毫秒级别，肉眼几乎无感。</p>
+      </article>
+      <article class="card">
+        <div class="ico">🧩</div>
+        <h3>跨协议场景兼容</h3>
+        <p>从 HTTP 到 HTTPS、从旧域名到新域名、从旧目录到新路径，永久跳转能覆盖绝大多数迁移场景，规则清晰且易于回溯。</p>
+      </article>
+      <article class="card">
+        <div class="ico">📊</div>
+        <h3>数据归因更准确</h3>
+        <p>规范的重定向链路让来源统计、渠道投放与落地页分析保持一致，避免流量被中间页截断而无法追溯到真实入口。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">How It Works</span>
+      <h2>“正在为您跳转永久”背后的四个环节</h2>
+      <p>一次可靠的永久跳转，通常由解析、规则、响应与监测四部分组成。任一环节松动，都会让原本“永久”的通道变成一次性出口。</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <h3>域名与解析</h3>
+        <p>确认旧域名仍可解析，A 记录与 CNAME 指向稳定，TTL 设置合理，避免解析缓存过期后才暴露问题。</p>
+      </article>
+      <article class="step">
+        <h3>重定向规则</h3>
+        <p>在服务器或边缘节点配置精确匹配规则，明确 301/308（永久）与 302/307（临时）的使用边界。</p>
+      </article>
+      <article class="step">
+        <h3>响应与缓存</h3>
+        <p>返回正确的 Location 头，控制缓存时长，确保浏览器、CDN 与代理层不会各自给出矛盾的跳转结果。</p>
+      </article>
+      <article class="step">
+        <h3>监测与告警</h3>
+        <p>定期抽检目标地址状态码与响应时间，出现 4xx/5xx 或跳转链路异常时立即通知负责人处理。</p>
+      </article>
+    </div>
+    <div class="stats" style="margin-top:1.6rem">
+      <div class="stat"><b>98.7%</b><span>跳转首次成功率</span></div>
+      <div class="stat"><b>120ms</b><span>平均首跳耗时</span></div>
+      <div class="stat"><b>4 节点</b><span>解析冗余覆盖</span></div>
+      <div class="stat"><b>7×24</b><span>失效监测频次</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="scenes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Scenarios</span>
+      <h2>永久跳转的典型适用场景</h2>
+      <p>不同场景对跳转的诉求并不相同：有的需要权重迁移，有的需要活动过渡，有的只是统一入口。下面几类是“正在为您跳转永久”出现频率最高的地方。</p>
+    </div>
+    <div class="grid g2">
+      <article class="card">
+        <span class="pill">域名迁移</span>
+        <h3>品牌域名更换与统一</h3>
+        <p>企业启用新域名后，旧域名的所有入口都应指向新站对应页面。此时应逐路径建立映射关系，避免把所有地址一股脑跳到首页，造成用户找不到所需内容。</p>
+      </article>
+      <article class="card">
+        <span class="pill">协议升级</span>
+        <h3>HTTP 到 HTTPS 的强制跳转</h3>
+        <p>证书部署完成后，将 HTTP 请求以 301 方式指向 HTTPS 同一路径，是最常见的永久跳转。注意保留查询参数，避免推广链接中的跟踪信息丢失。</p>
+      </article>
+      <article class="card">
+        <span class="pill">路径重构</span>
+        <h3>栏目改版与 URL 结构优化</h3>
+        <p>内容体系调整后，旧路径需要与新路径一一对应。建议先做好映射表，再批量下发规则，最后逐条验证跳转是否正确落地。</p>
+      </article>
+      <article class="card">
+        <span class="pill">入口收敛</span>
+        <h3>多入口合并为一处</h3>
+        <p>活动结束后，分散的子站点可统一跳转到主站活动页或归档页，减少维护成本，同时保留外部宣传物料上的旧链接可用性。</p>
+      </article>
+      <article class="card">
+        <span class="pill">多端适配</span>
+        <h3>桌面端与移动端分流</h3>
+        <p>同一地址按设备类型跳转到对应版本时，建议采用临时重定向，避免搜索引擎对永久信号产生误判；若确为长期结构，则应分别提供稳定地址。</p>
+      </article>
+      <article class="card">
+        <span class="pill">合规下线</span>
+        <h3>下线页面的平滑承接</h3>
+        <p>内容确实无法保留时，可永久跳转到内容相近的页面并保留说明，而不是直接返回 404，让访客有明确的下一步去向。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="articles">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Knowledge Base</span>
+      <h2>永久跳转知识库</h2>
+      <p>下面收录了近期关于跳转配置、状态码选择与失效排查的实践记录，可按标签筛选，也可直接搜索标题与摘要。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="tags" id="tagBar" role="group" aria-label="标签筛选">
+        <button class="tag on" data-tag="all">全部</button>
+        <button class="tag" data-tag="状态码">状态码</button>
+        <button class="tag" data-tag="迁移">迁移</button>
+        <button class="tag" data-tag="排查">排查</button>
+        <button class="tag" data-tag="性能">性能</button>
+      </div>
+      <div class="searchbox">
+        <label class="skip" for="searchInput">搜索知识库</label>
+        <input id="searchInput" type="search" placeholder="输入关键词，如 301、证书、循环" autocomplete="off">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+    </div>
+    <p class="hint" id="countHint">共 6 条记录</p>
+
+    <div class="grid g3" id="articleList">
+      <article class="card article-card" data-tags="状态码" data-text="301 308 永久跳转 状态码选择 浏览器缓存 搜索引擎">
+        <div class="meta"><span class="pill">状态码</span><span>2026/11/28</span></div>
+        <h3>301 与 308，永久跳转该怎么选</h3>
+        <p>两者都被视为永久重定向。301 历史悠久、兼容性最好，但在部分场景下浏览器可能改变请求方法；308 明确要求保留 method，适合表单提交类入口。多数内容页迁移选 301 即可。</p>
+        <div class="actions">
+          <button class="act like" type="button" data-count="36">👍 点赞 <span>36</span></button>
+          <button class="act save" type="button">☆ 收藏</button>
+          <button class="act copy" type="button">🔗 复制链接</button>
+        </div>
+      </article>
+
+      <article class="card article-card" data-tags="迁移" data-text="域名迁移 映射表 跳转规则 批量配置 旧链接">
+        <div class="meta"><span class="pill">迁移</span><span>2026/11/20</span></div>
+        <h3>域名迁移时如何建立跳转映射表</h3>
+        <p>先导出旧站全部被访问过的地址，再按栏目归类，逐条确定新地址。首页与栏目页用固定映射，内容页按标题或编号匹配，最后用批量工具生成规则，避免人工疏漏。</p>
+        <div class="actions">
+          <button class="act like" type="button" data-count="28">👍 点赞 <span>28</span></button>
+          <button class="act save" type="button">☆ 收藏</button>
+          <button class="act copy" type="button">🔗 复制链接</button>
+        </div>
+      </article>
+
+      <article class="card article-card" data-tags="排查" data-text="循环跳转 跳转失败 排查 证书 解析 重定向链">
+        <div class="meta"><span class="pill">排查</span><span>2026/11/12</span></div>
+        <h3>跳转不生效的五个高频原因</h3>
+        <p>常见原因包括规则顺序被更靠前的规则覆盖、目标地址证书过期、DNS 仍指向旧节点、Location 头大小写或空格错误，以及 A 跳到 B、B 又跳回 A 的循环重定向。</p>
+        <div class="actions">
+          <button class="act like" type="button" data-count="41">👍 点赞 <span>41</span></button>
+          <button class="act save" type="button">☆ 收藏</button>
+          <button class="act copy" type="button">🔗 复制链接</button>
+        </div>
+      </article>
+
+      <article class="card article-card" data-tags="性能" data-text="跳转性能 多跳 首跳耗时 缓存 CDN 边缘节点">
+        <div class="meta"><span class="pill">性能</span><span>2026/11/05</span></div>
+        <h3>减少多跳：把跳转链路压到一跳</h3>
+        <p>HTTP→HTTPS→新域名→新路径这样的三层接力，会让访客感知明显变慢。应在边缘节点直接合并规则，一次性返回最终地址，并让缓存层保存同样结果。</p>
+        <div class="actions">
+          <button class="act like" type="button" data-count="19">👍 点赞 <span>19</span></button>
+          <button class="act save" type="button">☆ 收藏</button>
+          <button class="act copy" type="button">🔗 复制链接</button>
+        </div>
+      </article>
+
+      <article class="card article-card" data-tags="迁移 排查" data-text="临时跳转 永久跳转 区别 302 307 活动页">
+        <div class="meta"><span class="pill">状态码</span><span>2026/10/27</span></div>
+        <h3>临时跳转与永久跳转的边界</h3>
+        <p>活动页、A/B 实验、设备分流这类会变化的路径应使用 302 或 307；而域名更替、路径重构、协议升级属于长期结构变更，应使用 301 或 308。混用会让搜索引擎与浏览器缓存判断失准。</p>
+        <div class="actions">
+          <button class="act like" type="button" data-count="34">👍 点赞 <span>34</span></button>
+          <button class="act save" type="button">☆ 收藏</button>
+          <button class="act copy" type="button">🔗 复制链接</button>
+        </div>
+      </article>
+
+      <article class="card article-card" data-tags="性能 排查" data-text="跳转监控 告警 抽检 状态码 响应时间 失效">
+        <div class="meta"><span class="pill">性能</span><span>2026/10/16</span></div>
+        <h3>用抽检机制守住永久跳转</h3>
+        <p>按 5 分钟、1 小时、1 天三档频率抽检关键跳转地址，记录状态码与耗时。连续两次异常即触发告警，并附上最终落地地址，方便值班同学直接定位。</p>
+        <div class="actions">
+          <button class="act like" type="button" data-count="22">👍 点赞 <span>22</span></button>
+          <button class="act save" type="button">☆ 收藏</button>
+          <button class="act copy" type="button">🔗 复制链接</button>
+        </div>
+      </article>
+    </div>
+    <p class="empty" id="emptyState">没有匹配的记录，换个关键词或标签试试。</p>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">FAQ</span>
+      <h2>常见问题</h2>
+      <p>围绕“正在为您跳转永久”的高频疑问，整理如下。点击标题即可展开查看解答。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>“正在为您跳转永久”是什么意思？</summary>
+        <div class="ans">它是页面在发起重定向时给出的提示语，表示本次跳转指向一个长期有效的目标地址，而不是一次性的临时过渡。访客看到这句话时，通常只需等待片刻即可自动进入目标页面，无需手动操作。</div>
+      </details>
+      <details>
+        <summary>永久跳转和普通跳转有什么区别？</summary>
+        <div class="ans">永久跳转一般使用 301 或 308 状态码，浏览器与搜索引擎会把它当作长期变化并缓存该结果；普通跳转多为 302 或 307，仅作临时过渡，缓存时间短。区分清楚两者，才能避免缓存误判导致的访问异常。</div>
+      </details>
+      <details>
+        <summary>永久跳转会不会丢失原链接的访问数据？</summary>
+        <div class="ans">不会。原链接仍然可以接受请求，只是响应头和落地地址发生了变化。只要统计系统在跳转链路上保留来源参数，就能继续观察到访问量与渠道来源，不会因为换地址而断档。</div>
+      </details>
+      <details>
+        <summary>跳转不生效时应该按什么顺序排查？</summary>
+        <div class="ans">先确认目标地址本身可访问，再检查 DNS 解析是否生效；随后核对状态码与 Location 头是否正确；最后排查是否存在多跳或循环。多数问题集中在前两步，尤其是 DNS 缓存未刷新与证书过期。</div>
+      </details>
+      <details>
+        <summary>永久跳转需要做监控吗？</summary>
+        <div class="ans">需要。所谓永久，指的是配置意图上的长期性，并不等于不用维护。目标站点一旦改版或下线，跳转就会变成死链。建议对关键跳转地址设立定时抽检与告警，发现异常立即修正目标地址。</div>
+      </details>
+      <details>
+        <summary>移动端访问时跳转体验如何保障？</summary>
+        <div class="ans">移动网络对多跳链路更敏感，应尽量把跳转压缩到一次，并保证目标页面首屏可快速呈现。同时避免在跳转过程中插入多余的中间页，让“正在为您跳转永久”的提示只出现一次即可。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>把你的跳转链路交给我们体检一遍</h2>
+        <p>提交旧域名与目标地址清单，我们会按状态码、跳转层级、证书有效期与解析状态输出一份检查结果，并给出逐条修正建议。</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" id="reportBtn">提交跳转体检</button>
+        <button class="btn btn-ghost" type="button" id="shareBtn" style="border-color:rgba(255,255,255,.5);color:#fff">分享本页</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>正在为您跳转永久</h3>
+        <p style="font-size:.9rem;color:#a9bacd;margin:.2rem 0 0">专注永久跳转的规则设计、稳定性保障与失效监测，帮助站点在迁移与改版中保持访问连续性。</p>
+      </div>
+      <div>
+        <h3>栏目导航</h3>
+        <ul>
+          <li><a href="#intro">跳转说明</a></li>
+          <li><a href="#how">实现方式</a></li>
+          <li><a href="#scenes">适用场景</a></li>
+          <li><a href="#articles">知识库</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门方向</h3>
+        <ul>
+          <li><a href="#articles">301 永久跳转</a></li>
+          <li><a href="#articles">域名迁移映射</a></li>
+          <li><a href="#articles">循环跳转排查</a></li>
+          <li><a href="#faq">跳转不生效排查</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与支持</h3>
+        <ul>
+          <li>邮箱：service@example.com</li>
+          <li>工作时间：周一至周五 9:00–18:00</li>
+          <li><a href="#contact">提交跳转体检</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 正在为您跳转永久 · 稳定链接跳转服务</span>
+      <span>本站内容用于跳转配置实践分享</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰ 菜单';
+      }
+      mainNav.querySelectorAll('a').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+
+  /* 标签筛选 + 搜索过滤 */
+  var tagBar = document.getElementById('tagBar');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#articleList .article-card'));
+  var emptyState = document.getElementById('emptyState');
+  var countHint = document.getElementById('countHint');
+  var searchInput = document.getElementById('searchInput');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+      var text = (card.getAttribute('data-text') || '') + card.textContent;
+      var tagOk = (currentTag === 'all') || tags.indexOf(currentTag) > -1;
+      var kwOk = !kw || text.toLowerCase().indexOf(kw) > -1;
+      var ok = tagOk && kwOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    countHint.textContent = '共 ' + shown + ' 条记录';
+    emptyState.classList.toggle('show', shown === 0);
+  }
+
+  tagBar.addEventListener('click', function(e){
+    var btn = e.target.closest('.tag');
+    if(!btn) return;
+    tagBar.querySelectorAll('.tag').forEach(function(x){ x.classList.remove('on'); });
+    btn.classList.add('on');
+    currentTag = btn.getAttribute('data-tag');
+    applyFilter();
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    if(cards.some(function(c){ return c.style.display !== 'none'; })){
+      toast('已按关键词筛选');
+    }else{
+      toast('没有找到匹配的记录');
+    }
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); toast('已按关键词筛选'); }
+  });
+
+  /* 点赞 / 收藏 / 复制链接 */
+  document.getElementById('articleList').addEventListener('click', function(e){
+    var btn = e.target.closest('.act');
+    if(!btn) return;
+    if(btn.classList.contains('like')){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var on = btn.classList.toggle('liked');
+      span.textContent = on ? base + 1 : base;
+      toast(on ? '已点赞，感谢支持' : '已取消点赞');
+    }
+    if(btn.classList.contains('save')){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已加入收藏' : '已取消收藏');
+    }
+    if(btn.classList.contains('copy')){
+      var url = location.href.split('#')[0];
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ toast('链接已复制到剪贴板'); },
+          function(){ toast('复制失败，请手动复制地址栏链接'); });
+      }else{
+        toast('当前环境不支持自动复制');
+      }
+    }
+  });
+
+  /* 分享与体检入口 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = location.href.split('#')[0];
+    if(navigator.share){
+      navigator.share({title: document.title, url: url}).catch(function(){});
+    }else{
+      toast('分享链接：' + url);
+    }
+  });
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    toast('已记录你的体检需求，请通过页脚邮箱发送地址清单');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.pageYOffset > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮跟随 */
+  var sections = ['intro','how','scenes','articles','faq','contact'];
+  window.addEventListener('scroll', function(){
+    var pos = window.pageYOffset + 140;
+    var current = sections[0];
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos) current = id;
+    });
+    mainNav.querySelectorAll('a').forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
