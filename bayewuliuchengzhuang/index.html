@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开发系统_定制软件开发系统_企业数字化开发系统</title>
+<meta name="description" content="开发系统专注为企业提供定制软件开发系统服务，覆盖需求分析、系统设计、开发交付与持续运维，助力企业数字化开发系统高效落地。">
+<meta name="keywords" content="开发系统,定制软件开发系统,企业数字化开发系统">
+<link rel="canonical" href="https://www.developsystem.example/">
+<meta property="og:title" content="开发系统_定制软件开发系统_企业数字化开发系统">
+<meta property="og:description" content="开发系统专注为企业提供定制软件开发系统服务，覆盖需求分析、系统设计、开发交付与持续运维。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "开发系统",
+  "url": "https://www.developsystem.example/",
+  "description": "面向企业提供定制软件开发系统与数字化开发系统建设服务。",
+  "slogan": "让每一个业务想法，都拥有一套可靠的开发系统",
+  "foundingDate": "2013",
+  "areaServed": "全国",
+  "sameAs": [
+    "https://www.developsystem.example/blog",
+    "https://www.developsystem.example/cases"
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f4fd8;
+  --brand-deep:#12328f;
+  --brand-soft:#e8eeff;
+  --accent:#00b39a;
+  --accent-soft:#e2f8f4;
+  --ink:#141b2d;
+  --ink-2:#3b4560;
+  --ink-3:#6b7690;
+  --line:#dfe4f0;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --warn:#e0723a;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(20,27,45,.08);
+  --shadow-lg:0 18px 48px rgba(20,27,45,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;height:70px}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:var(--brand-deep);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo:hover{text-decoration:none}
+.logo .dot{
+  width:14px;height:14px;border-radius:5px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:inline-block;
+}
+.nav-links{display:flex;gap:.2rem;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.nav-links a{
+  display:block;padding:.5rem .85rem;border-radius:10px;color:var(--ink-2);
+  font-size:.95rem;font-weight:500;transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+.nav-links a.active{background:var(--brand);color:#fff}
+.nav-toggle{
+  margin-left:auto;display:none;width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--line);background:#fff;cursor:pointer;
+  align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink-2);transition:.25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 480px at 88% -10%,rgba(0,179,154,.20),transparent 62%),
+    radial-gradient(760px 420px at 4% 10%,rgba(31,79,216,.20),transparent 60%),
+    linear-gradient(180deg,#fbfcff,#eef3ff);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;
+  padding:4.2rem 0 4rem;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:.35rem .9rem;font-size:.82rem;color:var(--brand-deep);font-weight:600;
+  box-shadow:var(--shadow);
+}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+h1{
+  font-size:clamp(1.9rem,4.2vw,3.05rem);line-height:1.24;margin:1rem 0 .9rem;
+  letter-spacing:-.5px;
+}
+h1 em{font-style:normal;color:var(--brand);position:relative}
+h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:.05em;height:.32em;
+  background:linear-gradient(90deg,rgba(0,179,154,.35),rgba(31,79,216,.15));
+  border-radius:6px;z-index:-1;
+}
+.hero p.lead{font-size:1.08rem;color:var(--ink-2);margin:0 0 1.6rem;max-width:60ch}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.8rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.78rem 1.5rem;border-radius:12px;font-weight:600;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#2f6ff0);color:#fff;box-shadow:0 10px 24px rgba(31,79,216,.28)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 14px 30px rgba(31,79,216,.36)}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:flex;gap:2.2rem;flex-wrap:wrap;padding-top:1.4rem;border-top:1px dashed var(--line)}
+.hero-stats div strong{display:block;font-size:1.55rem;color:var(--brand-deep);line-height:1.2}
+.hero-stats div span{font-size:.85rem;color:var(--ink-3)}
+.hero-card{
+  background:var(--card);border-radius:22px;border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);padding:1rem;position:relative;
+}
+.hero-card img{border-radius:14px}
+.hero-card .tagfloat{
+  position:absolute;bottom:-16px;left:18px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:.6rem .95rem;box-shadow:var(--shadow);
+  font-size:.85rem;font-weight:600;color:var(--brand-deep);display:flex;gap:.5rem;align-items:center;
+}
+.hero-card .tagfloat i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
+
+/* sections */
+section{padding:4.4rem 0}
+.section-head{max-width:70ch;margin-bottom:2.2rem}
+.section-head .kicker{
+  font-size:.82rem;font-weight:700;letter-spacing:2px;color:var(--accent);
+  text-transform:uppercase;
+}
+h2{font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.3;margin:.5rem 0 .8rem;letter-spacing:-.3px}
+h3{font-size:1.15rem;margin:0 0 .55rem}
+.section-head p{color:var(--ink-2);margin:0}
+
+.grid{display:grid;gap:1.4rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem;box-shadow:0 2px 10px rgba(20,27,45,.04);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#c9d6ff}
+.card .ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-weight:800;font-size:1.1rem;margin-bottom:1rem;
+}
+.card p{color:var(--ink-2);font-size:.95rem;margin:0}
+.card ul{margin:.8rem 0 0;padding-left:1.1rem;color:var(--ink-2);font-size:.92rem}
+.card ul li{margin-bottom:.35rem}
+
+/* filter bar */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.45rem 1.05rem;border-radius:999px;font-size:.9rem;cursor:pointer;
+  transition:.18s;font-weight:500;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,79,216,.25)}
+.search-box{
+  display:flex;gap:.5rem;margin-left:auto;flex-wrap:wrap;
+}
+.search-box input{
+  border:1px solid var(--line);border-radius:12px;padding:.55rem .95rem;font-size:.92rem;
+  min-width:200px;background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);outline:2px solid #cfdcff}
+.search-box .btn{padding:.55rem 1.1rem;font-size:.9rem}
+.result-note{font-size:.88rem;color:var(--ink-3);margin-bottom:1rem}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:2rem;text-align:center;color:var(--ink-3)}
+
+/* solution cards */
+.solution{display:flex;flex-direction:column}
+.solution .meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem}
+.badge{
+  font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:8px;
+  background:var(--accent-soft);color:#00776a;
+}
+.badge.blue{background:var(--brand-soft);color:var(--brand-deep)}
+.solution .tags{display:flex;gap:.4rem;flex-wrap:wrap;margin:.9rem 0}
+.tag{font-size:.78rem;color:var(--ink-3);background:#f1f4fb;border-radius:7px;padding:.18rem .55rem}
+.solution .foot{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:1rem;border-top:1px solid var(--line)}
+.like-btn,.fav-btn,.share-btn,.copy-btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.4rem .8rem;
+  font-size:.85rem;cursor:pointer;color:var(--ink-2);transition:.18s;display:inline-flex;gap:.35rem;align-items:center;
+}
+.like-btn:hover,.fav-btn:hover,.share-btn:hover,.copy-btn:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+.like-btn.on{background:#ffeef0;border-color:#ffc4cc;color:#c62c46}
+.fav-btn.on{background:#fff6e2;border-color:#ffd891;color:#9a6205}
+.copy-btn{margin-left:auto}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;counter-reset:step}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.2rem;position:relative;
+  transition:.22s;
+}
+.step:hover{border-color:#c9d6ff;box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  position:absolute;top:-14px;left:16px;font-size:.8rem;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--accent));border-radius:9px;padding:.25rem .6rem;
+}
+.step h3{margin:.7rem 0 .4rem;font-size:1.02rem}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* why */
+.why{background:linear-gradient(180deg,#fff,#f2f6ff);border-block:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:.9rem}
+.checklist li{
+  display:flex;gap:.8rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.95rem 1.1rem;
+  font-size:.95rem;color:var(--ink-2);transition:.2s;
+}
+.checklist li:hover{border-color:#c9d6ff;transform:translateX(4px)}
+.checklist li b{color:var(--ink)}
+.checklist .tick{
+  flex:0 0 26px;height:26px;border-radius:9px;background:var(--brand-soft);color:var(--brand-deep);
+  display:grid;place-items:center;font-size:.85rem;font-weight:800;
+}
+.why-visual img{border-radius:20px;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+
+/* cases / table */
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.93rem}
+th,td{padding:.9rem 1.1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#eef3ff;color:var(--brand-deep);font-weight:700;font-size:.88rem;letter-spacing:.5px}
+tbody tr:hover{background:#f8faff}
+tbody tr:last-child td{border-bottom:none}
+
+/* news */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.news-card{display:flex;flex-direction:column;overflow:hidden;padding:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);transition:.22s}
+.news-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#c9d6ff}
+.news-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.news-body{padding:1.25rem 1.35rem 1.5rem;display:flex;flex-direction:column;flex:1}
+.news-body time{font-size:.8rem;color:var(--ink-3);letter-spacing:.5px}
+.news-body h3{font-size:1.02rem;margin:.5rem 0 .6rem;line-height:1.45}
+.news-body p{font-size:.9rem;color:var(--ink-2);margin:0 0 1rem}
+.news-body .read{margin-top:auto;font-size:.88rem;font-weight:600;color:var(--brand)}
+.news-body .read:hover{text-decoration:underline}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem;max-width:920px;margin:0 auto}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;
+  transition:.2s;box-shadow:0 2px 10px rgba(20,27,45,.04);
+}
+details[open]{border-color:#c9d6ff;box-shadow:var(--shadow)}
+summary{
+  cursor:pointer;font-weight:600;font-size:1rem;color:var(--ink);list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";font-size:1.35rem;line-height:1;color:var(--brand);font-weight:400;transition:transform .2s;
+}
+details[open] summary::after{content:"−"}
+details p{margin:.85rem 0 .2rem;color:var(--ink-2);font-size:.94rem}
+
+/* cta */
+.cta{
+  background:linear-gradient(135deg,#12328f,#1f4fd8 55%,#0e9d8a);
+  color:#fff;border-radius:24px;padding:3rem 2.4rem;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.cta::after{
+  content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;
+  background:rgba(255,255,255,.12);
+}
+.cta h2{color:#fff;margin-top:0}
+.cta p{color:rgba(255,255,255,.86);max-width:62ch}
+.cta form{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem;position:relative;z-index:2}
+.cta input[type="email"]{
+  flex:1 1 260px;min-width:220px;padding:.78rem 1rem;border-radius:12px;border:none;
+  font-size:.95rem;color:var(--ink);
+}
+.cta input[type="email"]:focus{outline:3px solid rgba(255,255,255,.7)}
+.cta .btn{background:#fff;color:var(--brand-deep)}
+.cta .btn:hover{background:#eaf0ff}
+.cta .hint{font-size:.82rem;color:rgba(255,255,255,.7);margin-top:.7rem}
+.form-msg{font-size:.88rem;margin-top:.8rem;color:#d6ffe9;min-height:1.2em}
+
+/* footer */
+footer.site-footer{background:#101a33;color:#c6cfe4;padding:3.2rem 0 1.6rem;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem}
+footer .logo{color:#fff}
+footer h4{color:#fff;font-size:.95rem;margin:0 0 .9rem;letter-spacing:.5px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+footer a{color:#c6cfe4;font-size:.9rem}
+footer a:hover{color:#fff}
+.foot-about p{font-size:.9rem;color:#9aa7c2;max-width:36ch}
+.foot-bottom{
+  margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8794b0;
+}
+.foot-bottom a{font-size:.82rem}
+
+/* back to top */
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:14px;border:none;
+  background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 10px 24px rgba(31,79,216,.35);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;z-index:90;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:var(--brand-deep)}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.25rem;border-radius:12px;font-size:.9rem;
+  box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transition:.25s;z-index:150;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,26,51,.55);display:grid;place-items:center;
+  padding:1.2rem;z-index:180;opacity:0;visibility:hidden;transition:.22s;
+}
+.modal-mask.show{opacity:1;visibility:visible}
+.modal{
+  background:#fff;border-radius:18px;max-width:460px;width:100%;padding:1.8rem;
+  box-shadow:var(--shadow-lg);transform:scale(.96);transition:.22s;max-height:88vh;overflow:auto;
+}
+.modal-mask.show .modal{transform:scale(1)}
+.modal h3{margin-top:0;font-size:1.2rem}
+.modal p{color:var(--ink-2);font-size:.94rem}
+.modal .close{
+  float:right;border:none;background:#f1f4fb;width:34px;height:34px;border-radius:10px;cursor:pointer;color:var(--ink-2);font-size:1rem;
+}
+.modal .close:hover{background:#e4eaf8}
+.modal .btn{margin-top:1rem}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2.2rem;padding:3rem 0 3.2rem}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .process{grid-template-columns:repeat(3,1fr)}
+  .why-grid{grid-template-columns:1fr;gap:2rem}
+  .why-visual{order:-1}
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav-links{
+    position:absolute;left:0;right:0;top:70px;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;gap:0;padding:.6rem 1rem 1rem;box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.75rem .8rem}
+  .nav-bar{position:relative;height:64px}
+  html{scroll-padding-top:70px}
+  section{padding:3rem 0}
+  .hero-inner{padding:2.2rem 0 2.6rem}
+  .hero-stats{gap:1.4rem}
+  .g3,.g4,.g2{grid-template-columns:1fr}
+  .news-grid{grid-template-columns:1fr}
+  .process{grid-template-columns:1fr}
+  .cta{padding:2.2rem 1.3rem;border-radius:18px}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;min-width:0}
+  .foot-grid{grid-template-columns:1fr;gap:1.6rem}
+  .hero-card .tagfloat{left:10px;bottom:-14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#home" aria-label="开发系统首页">
+      <span class="dot" aria-hidden="true"></span>开发系统
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">首页</a></li>
+      <li><a href="#solutions">开发系统服务</a></li>
+      <li><a href="#process">交付流程</a></li>
+      <li><a href="#why">选择我们的理由</a></li>
+      <li><a href="#cases">案例与数据</a></li>
+      <li><a href="#news">行业观察</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#contact">预约沟通</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="home">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">定制开发系统 · 企业数字化落地伙伴</span>
+      <h1>把业务流程装进一套<em>开发系统</em>，让增长可被度量</h1>
+      <p class="lead">
+        开发系统是一个面向成长型企业的技术团队，专注定制软件开发系统与数字化开发系统建设。
+        从需求梳理、架构设计到上线交付与长期运维，我们用可维护的工程方式，
+        帮助制造、零售、物流、服务与公共事务团队搭建贴合真实业务的开发系统，减少重复录入与信息断层。
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#solutions">查看开发系统服务</a>
+        <a class="btn btn-ghost" href="#contact">获取定制方案</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>13 年</strong><span>研发与交付经验</span></div>
+        <div><strong>380+</strong><span>已上线开发系统</span></div>
+        <div><strong>96%</strong><span>客户续约与转介绍</span></div>
+        <div><strong>7×24</strong><span>系统运行监控支持</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80"
+           alt="开发系统数据看板界面展示业务指标实时监控" loading="eager" width="900" height="600">
+      <div class="tagfloat"><i></i>开发系统运行状态良好</div>
+    </div>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Core Services</div>
+      <h2>开发系统服务方向：按业务场景拆解，而不是按技术名词堆叠</h2>
+      <p>
+        不同的业务目标，需要不同的开发系统形态。我们按“问题—流程—数据—人员”四个维度组织项目，
+        让每一套开发系统都能真正跑起来、被使用、可迭代。点击分类或输入关键词，快速筛选适合你的开发系统方案。
+      </p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="开发系统方案筛选">
+      <button class="chip" data-filter="all" aria-pressed="true">全部方案</button>
+      <button class="chip" data-filter="biz" aria-pressed="false">业务管理</button>
+      <button class="chip" data-filter="data" aria-pressed="false">数据中台</button>
+      <button class="chip" data-filter="mobile" aria-pressed="false">移动端</button>
+      <button class="chip" data-filter="ai" aria-pressed="false">智能应用</button>
+      <div class="search-box">
+        <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">搜索开发系统方案</label>
+        <input id="searchInput" type="search" placeholder="搜索：如 订单、报表、巡检…" autocomplete="off">
+        <button class="btn btn-ghost" id="searchBtn" type="button">筛选</button>
+      </div>
+    </div>
+    <p class="result-note" id="resultNote" aria-live="polite">当前显示 6 个开发系统方案</p>
+
+    <div class="grid g3" id="solutionGrid">
+      <article class="card solution" data-cat="biz" data-title="敏捷订单开发系统 接单排产对账一体化">
+        <div class="meta">
+          <span class="badge">业务管理</span><span class="badge blue">制造零售</span>
+        </div>
+        <h3>敏捷订单开发系统</h3>
+        <p>围绕接单、排产、出入库、对账四个高频环节，搭建统一的开发系统。销售与仓库共用一份数据，减少口头传递与重复核对，订单履约周期平均缩短 28%。</p>
+        <div class="tags"><span class="tag">接单</span><span class="tag">排产</span><span class="tag">对账</span></div>
+        <div class="foot">
+          <button class="like-btn" type="button" data-count="128">♡ 128</button>
+          <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          <button class="copy-btn" type="button" data-link="#solutions">复制</button>
+        </div>
+      </article>
+
+      <article class="card solution" data-cat="data" data-title="经营数据开发系统 报表看板指标口径统一">
+        <div class="meta">
+          <span class="badge">数据中台</span><span class="badge blue">集团企业</span>
+        </div>
+        <h3>经营数据开发系统</h3>
+        <p>打通销售、库存、财务与客服系统，建设口径统一的指标层。管理层打开开发系统即可看到核心经营数据，报表从“每周手工整理”变为“实时自动刷新”。</p>
+        <div class="tags"><span class="tag">指标口径</span><span class="tag">看板</span><span class="tag">自动报表</span></div>
+        <div class="foot">
+          <button class="like-btn" type="button" data-count="96">♡ 96</button>
+          <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          <button class="copy-btn" type="button" data-link="#solutions">复制</button>
+        </div>
+      </article>
+
+      <article class="card solution" data-cat="mobile" data-title="现场巡检开发系统 移动端任务派发">
+        <div class="meta">
+          <span class="badge">移动端</span><span class="badge blue">物业物流</span>
+        </div>
+        <h3>现场巡检开发系统</h3>
+        <p>面向外勤与设备现场，提供移动端任务派发、扫码打卡、拍照留证与异常上报。开发系统自动生成巡检轨迹与工单闭环，管理人员不必再靠电话追问进度。</p>
+        <div class="tags"><span class="tag">扫码</span><span class="tag">工单</span><span class="tag">留证</span></div>
+        <div class="foot">
+          <button class="like-btn" type="button" data-count="74">♡ 74</button>
+          <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          <button class="copy-btn" type="button" data-link="#solutions">复制</button>
+        </div>
+      </article>
+
+      <article class="card solution" data-cat="ai" data-title="智能客服开发系统 工单路由知识库">
+        <div class="meta">
+          <span class="badge">智能应用</span><span class="badge blue">服务咨询</span>
+        </div>
+        <h3>智能客服开发系统</h3>
+        <p>把常见问题、产品资料与历史工单沉淀为知识库，开发系统按意图自动路由、推荐回复并生成记录。人工客服聚焦复杂问题，首轮响应时间从分钟级降到秒级。</p>
+        <div class="tags"><span class="tag">知识库</span><span class="tag">自动路由</span><span class="tag">质检</span></div>
+        <div class="foot">
+          <button class="like-btn" type="button" data-count="151">♡ 151</button>
+          <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          <button class="copy-btn" type="button" data-link="#solutions">复制</button>
+        </div>
+      </article>
+
+      <article class="card solution" data-cat="biz" data-title="合同项目开发系统 进度回款协同">
+        <div class="meta">
+          <span class="badge">业务管理</span><span class="badge blue">工程服务</span>
+        </div>
+        <h3>合同项目开发系统</h3>
+        <p>以合同为主线，串联立项、里程碑、成本、回款与验收资料。开发系统在每个节点自动提醒责任人，避免回款遗漏与资料缺失，项目结算周期更可控。</p>
+        <div class="tags"><span class="tag">里程碑</span><span class="tag">回款</span><span class="tag">资料归档</span></div>
+        <div class="foot">
+          <button class="like-btn" type="button" data-count="88">♡ 88</button>
+          <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          <button class="copy-btn" type="button" data-link="#solutions">复制</button>
+        </div>
+      </article>
+
+      <article class="card solution" data-cat="data" data-title="供应链协同开发系统 供应商对账">
+        <div class="meta">
+          <span class="badge">数据中台</span><span class="badge blue">供应链</span>
+        </div>
+        <h3>供应链协同开发系统</h3>
+        <p>连接采购、仓储与供应商门户，发货、到货、质检、对账在同一条数据链上流转。开发系统支持供应商自助查询与在线确认，采购对账工作量下降约四成。</p>
+        <div class="tags"><span class="tag">采购</span><span class="tag">供应商门户</span><span class="tag">对账</span></div>
+        <div class="foot">
+          <button class="like-btn" type="button" data-count="63">♡ 63</button>
+          <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          <button class="copy-btn" type="button" data-link="#solutions">复制</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="empty" id="emptyState" hidden>没有找到匹配的开发系统方案，请尝试“订单”“报表”“巡检”等关键词。</div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Delivery Process</div>
+      <h2>开发系统交付流程：五步走通，每个阶段都有可验收物</h2>
+      <p>
+        开发系统失败，多数不是因为技术不够强，而是需求在传递中变形、范围在推进中失控。
+        我们用明确的阶段产出约束项目节奏，让每一次讨论都有结论，每一周都有可演示的系统界面。
+      </p>
+    </div>
+    <div class="process">
+      <div class="step">
+        <h3>需求诊断</h3>
+        <p>走进真实业务现场，访谈一线执行者与管理者，梳理现有流程中的卡点，输出需求说明与优先级清单。</p>
+      </div>
+      <div class="step">
+        <h3>方案设计</h3>
+        <p>确定开发系统边界、角色权限、核心数据模型与页面原型，提前暴露分歧，避免返工。</p>
+      </div>
+      <div class="step">
+        <h3>迭代开发</h3>
+        <p>以两周为一个迭代周期，持续交付可操作的开发系统界面，业务方可随时验证并调整细节。</p>
+      </div>
+      <div class="step">
+        <h3>测试上线</h3>
+        <p>覆盖功能、性能、权限与数据一致性测试，制定迁移与切换方案，确保业务平稳过渡。</p>
+      </div>
+      <div class="step">
+        <h3>运维优化</h3>
+        <p>提供运行监控、问题响应与版本规划，定期复盘使用数据，让开发系统随业务一起成长。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap why-grid">
+    <div>
+      <div class="section-head" style="margin-bottom:1.6rem">
+        <div class="kicker">Why Us</div>
+        <h2>选择我们的理由：把开发系统当作长期资产来建</h2>
+        <p>
+          不少企业购买过标准化软件，也经历过外包做了一半无法维护的开发系统。
+          我们坚持代码归属清晰、文档完整、架构可演进，让投入的开发系统在未来三到五年仍然可用、可改、可扩展。
+        </p>
+      </div>
+      <ul class="checklist">
+        <li><span class="tick">✓</span><span><b>业务先于技术</b>：所有技术选型服从业务节奏，不做无意义的复杂架构，开发系统性能与成本保持平衡。</span></li>
+        <li><span class="tick">✓</span><span><b>源码与文档完整交付</b>：开发系统源码、部署手册、接口说明全部归属客户，不存在被绑定风险。</span></li>
+        <li><span class="tick">✓</span><span><b>渐进式上线</b>：先用一条业务线跑通开发系统，再逐步扩展模块，降低组织切换阻力。</span></li>
+        <li><span class="tick">✓</span><span><b>数据安全合规</b>：权限精细化到字段级，操作留痕可追溯，敏感数据加密存储与传输。</span></li>
+        <li><span class="tick">✓</span><span><b>响应式体验</b>：同一套开发系统适配桌面、平板与手机，外勤与内勤看到的信息一致。</span></li>
+      </ul>
+    </div>
+    <div class="why-visual">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
+           alt="开发系统项目团队正在讨论系统设计与交付方案" loading="lazy" width="900" height="600">
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Case Data</div>
+      <h2>行业案例与运行数据：开发系统上线之后的真实变化</h2>
+      <p>
+        以下数据来自 2024 至 2026 年间交付并稳定运行的开发系统项目，指标统计口径在项目验收时与客户共同确认。
+        不同企业的起点不同，收益幅度存在差异，但这些提升方向具有普遍参考价值。
+      </p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>行业与场景</th>
+            <th>核心痛点</th>
+            <th>开发系统解决的问题</th>
+            <th>上线后变化</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>精密制造 · 订单与排产</td>
+            <td>销售单与生产单两张表，交期反复确认</td>
+            <td>统一订单主数据，自动生成排产建议与交期预测</td>
+            <td>订单履约周期缩短 28%，交期投诉下降约 40%</td>
+          </tr>
+          <tr>
+            <td>连锁零售 · 门店经营看板</td>
+            <td>收银、库存、会员数据分散，报表滞后</td>
+            <td>构建经营数据开发系统，指标口径统一、按日刷新</td>
+            <td>周报整理时间从 16 小时降至 1 小时内</td>
+          </tr>
+          <tr>
+            <td>冷链物流 · 车辆与温控</td>
+            <td>异常发现依赖人工翻记录，处置不及时</td>
+            <td>温控数据接入开发系统，超限自动告警并生成工单</td>
+            <td>异常响应时间由 45 分钟缩短至 8 分钟</td>
+          </tr>
+          <tr>
+            <td>工程服务 · 合同与回款</td>
+            <td>项目节点与回款脱节，资料归档混乱</td>
+            <td>以合同为主线管理里程碑、成本与回款节点</td>
+            <td>逾期回款笔数下降 35%，资料缺失率明显降低</td>
+          </tr>
+          <tr>
+            <td>物业服务 · 现场巡检</td>
+            <td>纸质巡检单回收慢，问题跟踪无闭环</td>
+            <td>移动端巡检开发系统，扫码留证、异常自动派单</td>
+            <td>巡检完成率提升至 98%，工单平均闭环 6 小时</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Insights</div>
+      <h2>开发系统行业观察：从投入排期到持续运营</h2>
+      <p>
+        开发系统的价值不只体现在上线那一刻。我们持续记录项目现场的经验与观察，
+        希望能为正在评估开发系统投入的企业提供一份可对照的参考。
+      </p>
+    </div>
+    <div class="news-grid">
+      <article class="card news-card">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80"
+             alt="开发系统需求访谈现场，团队在白板上梳理业务流程" loading="lazy" width="800" height="450">
+        <div class="news-body">
+          <time datetime="2026-11-18">2026 年 11 月 18 日</time>
+          <h3>需求阶段多花一周，开发系统少返工两个月</h3>
+          <p>在实践中，我们把需求诊断视为独立投入阶段。明确角色权限与数据边界之后，开发系统的返工率显著下降，项目整体周期反而更短。</p>
+          <a class="read" href="#contact">了解需求诊断流程 →</a>
+        </div>
+      </article>
+      <article class="card news-card">
+        <img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=800&q=80"
+             alt="开发系统数据可视化大屏展示经营指标与趋势曲线" loading="lazy" width="800" height="450">
+        <div class="news-body">
+          <time datetime="2026-10-27">2026 年 10 月 27 日</time>
+          <h3>指标口径不统一，是经营开发系统最常见的隐性成本</h3>
+          <p>同一笔销售额在三个部门出现三个数字时，讨论就会偏离业务本身。建设开发系统时先定义指标口径，比先做报表更重要。</p>
+          <a class="read" href="#cases">查看指标治理实践 →</a>
+        </div>
+      </article>
+      <article class="card news-card">
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80"
+             alt="开发系统移动端界面在手机与平板上进行响应式展示" loading="lazy" width="800" height="450">
+        <div class="news-body">
+          <time datetime="2026-09-30">2026 年 9 月 30 日</time>
+          <h3>移动优先：现场人员愿不愿意用，决定开发系统的成败</h3>
+          <p>如果一线员工要在下班后再补录数据，再精致的开发系统也会被绕开。把操作步骤压缩到三次点击内，是移动端设计的基本要求。</p>
+          <a class="read" href="#solutions">查看移动端方案 →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+      <div class="kicker">FAQ</div>
+      <h2>关于开发系统，企业最常问的六个问题</h2>
+      <p style="margin:0 auto">
+        从预算估算到上线维护，这些问题几乎会在每个开发系统项目的第一次沟通中出现，先把答案写清楚，后面的合作会顺很多。
+      </p>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>一套定制开发系统的建设周期通常是多长？</summary>
+        <p>以覆盖单一业务线核心流程的开发系统为例，从需求诊断到首版上线一般为 8 至 14 周。涉及多系统对接、复杂权限或大量历史数据迁移的项目会相应延长。我们建议采用分期上线的方式，先交付可用的核心模块，再逐步扩展。</p>
+      </details>
+      <details>
+        <summary>开发系统的费用主要取决于哪些因素？</summary>
+        <p>主要因素是流程复杂度、角色与权限层级、需要对接的外部系统数量，以及上线后的运维要求。功能点数量只是表象，真正影响工作量的是业务规则的清晰程度与例外情况的多少。我们会在需求诊断后给出分阶段报价。</p>
+      </details>
+      <details>
+        <summary>上线之后，开发系统由谁负责维护？</summary>
+        <p>可以选择由我们提供持续运维与迭代服务，也可以由企业自有技术团队接手。无论哪种方式，开发系统的源码、部署文档与接口说明都会完整交付，并安排交接培训，确保后续维护不依赖单一供应商。</p>
+      </details>
+      <details>
+        <summary>现有系统里的历史数据能迁移过来吗？</summary>
+        <p>可以。我们会先做数据质量评估，确认字段映射关系，再分批次执行迁移与校验。迁移过程中保留原系统只读访问，业务方能随时比对差异，待核对无误后再完成切换，降低数据风险。</p>
+      </details>
+      <details>
+        <summary>开发系统如何保障数据安全和权限隔离？</summary>
+        <p>开发系统按角色与组织架构设置访问权限，支持字段级控制与操作日志留痕。敏感数据在存储与传输环节加密处理，重要操作支持二次确认与审批。部署方式可选择公有云、私有云或本地机房，满足不同合规要求。</p>
+      </details>
+      <details>
+        <summary>业务需求在项目中途发生变化怎么办？</summary>
+        <p>我们接受合理的变更，但要求走明确的变更流程：评估影响范围、调整排期与费用、双方确认后再执行。开发系统的迭代节奏不变，变更优先进入下一个版本，避免打乱当前交付计划。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <h2>聊聊你的业务，我们给出可执行的开发系统建议</h2>
+      <p>
+        告诉我们你当前最想解决的流程问题和团队规模，我们会在两个工作日内回复一份初步思路，
+        包括开发系统的范围建议、分期节奏与大致预算区间。无论最终是否合作，这份建议都可以直接使用。
+      </p>
+      <form id="contactForm" novalidate>
+        <label for="email" style="position:absolute;left:-9999px">企业邮箱</label>
+        <input id="email" type="email" placeholder="填写你的企业邮箱" required>
+        <button class="btn" type="submit">预约沟通</button>
+      </form>
+      <p class="form-msg" id="formMsg" aria-live="polite"></p>
+      <p class="hint">我们不会向第三方提供你的联系方式。提交即表示同意接收与本次咨询相关的方案信息。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-about">
+      <a class="logo" href="#home"><span class="dot" aria-hidden="true"></span>开发系统</a>
+      <p style="margin-top:.9rem">
+        专注定制软件开发系统与数字化开发系统建设，为成长型企业提供从需求诊断到上线运维的一体化服务。
+      </p>
+    </div>
+    <div>
+      <h4>开发系统服务</h4>
+      <ul>
+        <li><a href="#solutions">订单与排产开发系统</a></li>
+        <li><a href="#solutions">经营数据开发系统</a></li>
+        <li><a href="#solutions">现场巡检开发系统</a></li>
+        <li><a href="#solutions">智能客服开发系统</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>了解我们</h4>
+      <ul>
+        <li><a href="#process">交付流程</a></li>
+        <li><a href="#why">选择理由</a></li>
+        <li><a href="#cases">案例与数据</a></li>
+        <li><a href="#news">行业观察</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>联系与支持</h4>
+      <ul>
+        <li><a href="#contact">预约沟通</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">方案咨询</a></li>
+        <li><a href="#contact">售后服务</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 开发系统 · 保留所有权利</span>
+    <span>企业数字化开发系统一站式交付 | 页面更新于 2026 年 12 月</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">预约开发系统沟通</h3>
+    <p id="modalText">我们已经收到你的预约意向，顾问将在两个工作日内与你联系，并附送一份开发系统需求自检清单。</p>
+    <button class="btn btn-primary" id="modalOk" type="button">我知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var anchors = Array.prototype.slice.call(navLinks.querySelectorAll('a'));
+  var sections = anchors.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function highlight(){
+    var pos = window.scrollY + 120, current = sections[0];
+    sections.forEach(function(s){ if(s.offsetTop <= pos) current = s; });
+    anchors.forEach(function(a){
+      a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast'), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 方案筛选：分类 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#solutionGrid .solution'));
+  var resultNote = document.getElementById('resultNote');
+  var emptyState = document.getElementById('emptyState');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (activeCat === 'all') || card.getAttribute('data-cat') === activeCat;
+      var text = (card.getAttribute('data-title') + ' ' + card.textContent).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var visible = catOk && kwOk;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    resultNote.textContent = '当前显示 ' + shown + ' 个开发系统方案';
+    emptyState.hidden = shown !== 0;
+    resultNote.hidden = shown === 0;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click', applyFilter);
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      var n = on ? base + 1 : base;
+      btn.textContent = (on ? '♥ ' : '♡ ') + n;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if(on) showToast('已为「' + btn.closest('.solution').querySelector('h3').textContent + '」点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      showToast(on ? '已收藏该开发系统方案' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = location.origin + location.pathname + (btn.getAttribute('data-link') || '');
+      var done = function(){ showToast('链接已复制到剪贴板'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e){}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+
+  /* 表单与弹窗 */
+  var form = document.getElementById('contactForm');
+  var formMsg = document.getElementById('formMsg');
+  var modalMask = document.getElementById('modalMask');
+  var modalText = document.getElementById('modalText');
+
+  function openModal(msg){
+    if(msg) modalText.textContent = msg;
+    modalMask.classList.add('show');
+    document.getElementById('modalOk').focus();
+  }
+  function closeModal(){
+    modalMask.classList.remove('show');
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalOk').addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){ if(e.target === modalMask) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeModal();
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('email');
+    var val = (email.value || '').trim();
+    if(!val){
+      formMsg.style.color = '#ffd9c9';
+      formMsg.textContent = '请先填写企业邮箱，方便我们发送开发系统初步建议。';
+      email.focus();
+      return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)){
+      formMsg.style.color = '#ffd9c9';
+      formMsg.textContent = '邮箱格式看起来不太对，请检查后重新提交。';
+      email.focus();
+      return;
+    }
+    formMsg.style.color = '#d6ffe9';
+    formMsg.textContent = '提交成功，我们会在两个工作日内回复。';
+    openModal('已收到你的联系方式，开发系统顾问将尽快与你沟通，并附上一份需求自检清单。');
+    form.reset();
+  });
+
+})();
+</script>
+</body>
+</html>
