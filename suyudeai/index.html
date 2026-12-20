@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>苏玉的挨禽日常染尾喵_废土生存日记与角色设定_染尾喵同人日常集</title>
+<meta name="description" content="苏玉的挨禽日常染尾喵是原创废土生存题材角色日常设定集，收录苏玉与染尾喵的拾荒手记、禽类遭遇日志、装备图鉴与同人创作投稿入口。">
+<meta name="keywords" content="苏玉的挨禽日常染尾喵,苏玉,染尾喵,废土生存,禽类遭遇,同人日常">
+<meta property="og:title" content="苏玉的挨禽日常染尾喵">
+<meta property="og:description" content="原创废土生存角色日常设定集，苏玉与染尾喵的拾荒手记、禽类遭遇日志与同人创作。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#26304a">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f5d8f;
+  --brand-deep:#26304a;
+  --accent:#d9853b;
+  --accent-soft:#f3e4cf;
+  --ink:#1d2430;
+  --ink-soft:#4a5666;
+  --line:#d7dee8;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 20px rgba(38,48,74,.08);
+  --shadow-hover:0 14px 34px rgba(38,48,74,.16);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+::selection{background:var(--accent);color:#fff;}
+.wrap{width:min(1180px,92%);margin:0 auto;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand-deep);color:#fff;padding:.6rem 1rem;z-index:99;}
+.skip:focus{left:.5rem;top:.5rem;}
+
+/* ===== Header ===== */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(38,48,74,.94);
+  backdrop-filter:blur(8px);
+  color:#e8eef7;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:700;font-size:1.05rem;letter-spacing:.5px;}
+.logo:hover{text-decoration:none;color:#fff;}
+.logo-mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--accent),#f0b268);
+  display:grid;place-items:center;color:#3a2410;font-weight:800;font-size:1rem;
+  box-shadow:0 4px 12px rgba(217,133,59,.4);
+}
+.logo-text small{display:block;font-size:.68rem;font-weight:400;color:#a9bad3;letter-spacing:1.2px;}
+.nav-toggle{
+  display:none;background:transparent;border:1px solid rgba(255,255,255,.28);
+  color:#fff;border-radius:10px;padding:.42rem .7rem;font-size:.92rem;cursor:pointer;
+}
+.nav-toggle:hover{background:rgba(255,255,255,.12);}
+.site-nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+.site-nav a{
+  display:block;padding:.5rem .8rem;border-radius:9px;color:#cdd9ea;font-size:.93rem;transition:background .2s,color .2s;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:rgba(255,255,255,.13);color:#fff;text-decoration:none;}
+.site-nav a.is-active{background:var(--accent);color:#2b1a05;font-weight:600;}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;color:#eef3fa;overflow:hidden;
+  background:
+    linear-gradient(115deg,rgba(24,32,52,.94) 12%,rgba(47,93,143,.82) 58%,rgba(217,133,59,.62) 100%),
+    url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=60") center/cover no-repeat;
+}
+.hero-inner{padding:clamp(3rem,7vw,5.5rem) 0;display:grid;grid-template-columns:1.25fr .85fr;gap:2.5rem;align-items:center;}
+.hero-tag{
+  display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  padding:.28rem .85rem;border-radius:999px;font-size:.8rem;letter-spacing:.8px;margin-bottom:1.1rem;
+}
+.hero h1{
+  font-size:clamp(1.75rem,4.2vw,2.9rem);line-height:1.3;margin:0 0 1rem;letter-spacing:.5px;
+  text-shadow:0 2px 18px rgba(0,0,0,.3);
+}
+.hero p{font-size:clamp(.95rem,1.6vw,1.05rem);color:#d5e0ef;margin:0 0 1.6rem;max-width:62ch;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.68rem 1.35rem;border-radius:11px;
+  font-size:.95rem;font-weight:600;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--accent);color:#2b1a05;box-shadow:0 6px 18px rgba(217,133,59,.35);}
+.btn-primary:hover{background:#e79a55;text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 24px rgba(217,133,59,.45);}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.38);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none;transform:translateY(-2px);}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;}
+.stat{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);
+  padding:.9rem 1rem;backdrop-filter:blur(6px);
+}
+.stat b{display:block;font-size:1.5rem;color:#fff;line-height:1.2;}
+.stat span{font-size:.8rem;color:#c3d2e6;letter-spacing:.5px;}
+
+/* ===== Section base ===== */
+.section{padding:clamp(2.6rem,6vw,4.4rem) 0;}
+.section-head{margin-bottom:2rem;max-width:74ch;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:2px;color:var(--accent);
+  font-weight:700;text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head h2{
+  font-size:clamp(1.35rem,3vw,1.95rem);margin:0 0 .7rem;line-height:1.35;color:var(--brand-deep);
+}
+.section-head p{margin:0;color:var(--ink-soft);font-size:.96rem;}
+.alt{background:#fff;}
+
+/* ===== Cards grid ===== */
+.grid{display:grid;gap:1.4rem;}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#bfcde0;}
+.card .thumb{aspect-ratio:16/10;overflow:hidden;background:#e6edf5;}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.card:hover .thumb img{transform:scale(1.06);}
+.card-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.card h3{margin:0;font-size:1.08rem;line-height:1.45;color:var(--brand-deep);}
+.card p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+.badges{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.15rem;}
+.badge{
+  font-size:.72rem;padding:.16rem .6rem;border-radius:999px;background:var(--accent-soft);
+  color:#8a4f13;border:1px solid #ecd4b4;letter-spacing:.3px;
+}
+.badge.blue{background:#e4eef8;color:#28527f;border-color:#c6dbef;}
+.card-meta{margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:#6b7889;}
+
+/* ===== Journal list ===== */
+.journal{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.journal-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;
+  box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;gap:.5rem;
+}
+.journal-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.journal-item h3{font-size:1.02rem;margin:0;color:var(--brand-deep);}
+.journal-item .date{font-size:.76rem;color:var(--accent);font-weight:700;letter-spacing:.5px;}
+.journal-item p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+.journal-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem;align-items:center;}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35rem;background:#f2f6fb;border:1px solid var(--line);
+  color:var(--ink-soft);border-radius:999px;padding:.32rem .78rem;font-size:.82rem;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s,transform .15s;
+}
+.icon-btn:hover{background:#e3edf8;color:var(--brand);border-color:#b6cbe2;transform:translateY(-1px);}
+.icon-btn.liked{background:#fdece8;border-color:#f2b8a8;color:#c2442a;}
+.icon-btn.saved{background:#e8f6ee;border-color:#b5ddc5;color:#1f7a4d;}
+
+/* ===== Filter bar ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.6rem;}
+.search-input{
+  flex:1 1 240px;min-width:200px;padding:.62rem .9rem;border-radius:11px;border:1px solid var(--line);
+  font-size:.93rem;background:#fff;color:var(--ink);
+}
+.search-input::placeholder{color:#93a0b1;}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap;}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);border-radius:999px;
+  padding:.4rem .95rem;font-size:.85rem;cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+.empty-tip{display:none;padding:1.4rem;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);}
+.empty-tip.show{display:block;}
+
+/* ===== Guide / 解析 ===== */
+.guide-grid{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.guide-card{
+  background:linear-gradient(180deg,#ffffff,#f7fafd);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.35rem;box-shadow:var(--shadow);
+}
+.guide-card .num{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-weight:800;
+  background:var(--brand);color:#fff;margin-bottom:.75rem;font-size:.95rem;
+}
+.guide-card h3{margin:0 0 .5rem;font-size:1.05rem;color:var(--brand-deep);}
+.guide-card p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+
+/* ===== Profile band ===== */
+.profile{
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:center;
+  background:linear-gradient(135deg,#26304a,#33507a);color:#e9f0f9;border-radius:var(--radius);
+  padding:clamp(1.6rem,4vw,2.6rem);box-shadow:0 18px 42px rgba(38,48,74,.28);
+}
+.profile img{border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.35);}
+.profile h2{margin:0 0 .8rem;font-size:clamp(1.3rem,2.8vw,1.8rem);color:#fff;}
+.profile p{margin:0 0 .9rem;font-size:.95rem;color:#cfdcec;}
+.profile .meta-row{display:flex;gap:.6rem;flex-wrap:wrap;}
+.profile .pill{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;
+  padding:.25rem .8rem;font-size:.8rem;color:#e6eef7;
+}
+
+/* ===== FAQ ===== */
+.faq-list{display:grid;gap:.7rem;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:.95rem 1.1rem;font-size:.97rem;
+  font-weight:600;color:var(--brand-deep);cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;gap:1rem;font-family:inherit;transition:background .2s;
+}
+.faq-q:hover{background:#f2f7fc;}
+.faq-q .plus{font-size:1.1rem;color:var(--accent);transition:transform .25s;flex:0 0 auto;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem;}
+.faq-item.open .faq-a{padding-bottom:1.05rem;}
+.faq-a p{margin:.2rem 0 0;font-size:.9rem;color:var(--ink-soft);}
+
+/* ===== Comments ===== */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;box-shadow:var(--shadow);}
+.comment-box h3{margin:0 0 .7rem;font-size:1.02rem;color:var(--brand-deep);}
+.comment-row{display:flex;gap:.6rem;flex-wrap:wrap;}
+.comment-row input,.comment-row textarea{
+  flex:1 1 100%;padding:.6rem .85rem;border-radius:10px;border:1px solid var(--line);
+  font-family:inherit;font-size:.9rem;color:var(--ink);background:#fbfdff;
+}
+.comment-row textarea{min-height:82px;resize:vertical;}
+.comment-list{margin-top:1rem;display:grid;gap:.7rem;}
+.comment-item{background:#f5f9fd;border:1px solid #e2ecf6;border-radius:10px;padding:.7rem .9rem;}
+.comment-item b{font-size:.86rem;color:var(--brand);}
+.comment-item span{font-size:.74rem;color:#8794a6;margin-left:.4rem;}
+.comment-item p{margin:.28rem 0 0;font-size:.88rem;color:var(--ink-soft);}
+.report-link{background:none;border:0;color:#8a97a8;font-size:.76rem;cursor:pointer;padding:0;margin-top:.4rem;text-decoration:underline;}
+.report-link:hover{color:#c2442a;}
+
+/* ===== Toast / modal ===== */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--brand-deep);
+  color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;box-shadow:0 10px 26px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+.modal-mask{
+  position:fixed;inset:0;background:rgba(20,26,38,.6);display:none;place-items:center;z-index:110;padding:1rem;
+}
+.modal-mask.show{display:grid;}
+.modal{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.5rem 1.6rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:88vh;overflow:auto;
+}
+.modal h3{margin:0 0 .6rem;color:var(--brand-deep);font-size:1.15rem;}
+.modal p{font-size:.92rem;color:var(--ink-soft);margin:0 0 1rem;}
+.modal-close{
+  background:#f1f5fa;border:1px solid var(--line);border-radius:10px;padding:.5rem 1.1rem;
+  cursor:pointer;font-size:.9rem;color:var(--ink-soft);font-family:inherit;
+}
+.modal-close:hover{background:#e2ecf7;color:var(--brand);}
+.field{margin-bottom:.8rem;}
+.field label{display:block;font-size:.84rem;color:var(--ink-soft);margin-bottom:.28rem;}
+.field input,.field textarea{width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.9rem;}
+
+/* ===== Footer ===== */
+.site-footer{background:#1d2430;color:#aab8c9;padding:2.6rem 0 1.4rem;margin-top:1rem;}
+.footer-grid{display:grid;gap:1.8rem;grid-template-columns:1.4fr 1fr 1fr;margin-bottom:1.8rem;}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .7rem;letter-spacing:.5px;}
+.site-footer p{font-size:.86rem;margin:0 0 .6rem;line-height:1.8;}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.86rem;}
+.site-footer a{color:#aab8c9;}
+.site-footer a:hover{color:var(--accent);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.1rem;font-size:.8rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+/* ===== Back to top ===== */
+.to-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;border:0;
+  background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 22px rgba(47,93,143,.4);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-deep);}
+
+/* ===== Responsive ===== */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem;}
+  .profile{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .site-nav{position:absolute;left:0;right:0;top:100%;background:rgba(28,36,54,.98);display:none;border-bottom:1px solid rgba(255,255,255,.1);}
+  .site-nav.open{display:block;}
+  .site-nav ul{flex-direction:column;padding:.6rem .8rem;gap:.15rem;}
+  .site-nav a{padding:.7rem .9rem;}
+  .header-inner{position:relative;flex-wrap:wrap;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .section{padding:2.2rem 0;}
+  .card-body{padding:1rem 1rem 1.1rem;}
+}
+@media (max-width:480px){
+  body{font-size:.96rem;}
+  .logo-text small{display:none;}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center;}
+  .hero-stats{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="苏玉的挨禽日常染尾喵 首页">
+      <span class="logo-mark" aria-hidden="true">染</span>
+      <span class="logo-text">苏玉的挨禽日常染尾喵<small>SUYU · DYED TAIL MEOW</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">☰ 菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="is-active">首页</a></li>
+        <li><a href="#journal">日常手记</a></li>
+        <li><a href="#cast">角色图鉴</a></li>
+        <li><a href="#guide">遭遇解析</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#talk">读者留言</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="hero-tag">原创废土生存日常 · 2026 冬季更新</span>
+        <h1>苏玉的挨禽日常染尾喵</h1>
+        <p>在断电后的第七年，苏玉带着一只尾巴被旧颜料染成靛青的野猫穿行于城郊废墟。每一次被禽类追着跑的经历，都被记进这本手记里。这里有她的拾荒路线、染尾喵的护主瞬间、装备清单与遭遇日志，也欢迎你一起续写这段日常。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#journal">翻阅日常手记</a>
+          <a class="btn btn-ghost" href="#cast">认识苏玉与染尾喵</a>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="内容数据概览">
+        <div class="stat"><b>186</b><span>篇拾荒手记</span></div>
+        <div class="stat"><b>42</b><span>次禽类遭遇记录</span></div>
+        <div class="stat"><b>9</b><span>段常走路线</span></div>
+        <div class="stat"><b>2600+</b><span>位日常同行者</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="journal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Daily Journal</span>
+        <h2>拾荒日常：苏玉与染尾喵的挨禽手记</h2>
+        <p>按主题筛选或直接搜索关键词，看看苏玉这一周怎么在禽类横行的街区里把罐头和电池带回家。每条手记都标注了当日天气、路线风险与染尾喵的表现评分。</p>
+      </div>
+
+      <div class="filter-bar">
+        <label for="searchInput" class="skip">搜索手记</label>
+        <input id="searchInput" class="search-input" type="search" placeholder="搜索手记、路线或装备，例如：罐头、仓库、警戒线" aria-label="搜索手记内容">
+        <div class="chips" role="group" aria-label="主题筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="route">路线</button>
+          <button class="chip" data-filter="bird">禽类遭遇</button>
+          <button class="chip" data-filter="gear">装备</button>
+          <button class="chip" data-filter="cat">染尾喵</button>
+        </div>
+      </div>
+
+      <div class="journal" id="journalList">
+        <article class="journal-item" data-cat="route" data-keywords="仓库 罐头 路线 清晨">
+          <span class="date">2026.11.28 · 晴 · 风险中</span>
+          <h3>清晨五点，三号仓库的罐头比我起得早</h3>
+          <p>苏玉在天没亮时撬开了仓库侧门，结果门栓一响，整排架子上的禽类全醒了。染尾喵贴着墙根绕到后窗，用尾巴扫掉玻璃碴，给她留了一条退路。这一天带回九罐番茄豆子和两节五号电池。</p>
+          <div class="journal-actions">
+            <button class="icon-btn like-btn" type="button" aria-label="给这篇手记点赞">♥ <span class="like-count">128</span></button>
+            <button class="icon-btn save-btn" type="button" aria-label="收藏这篇手记">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="journal-item" data-cat="bird" data-keywords="禽类 警戒线 铁皮 屋顶">
+          <span class="date">2026.11.25 · 阴 · 风险高</span>
+          <h3>铁皮屋顶上的禽类警戒线</h3>
+          <p>这条街区上空盘着十几只体长接近半米的灰羽禽类，翅尖会刮出刺耳的金属声。苏玉改用屋顶下的消防通道，每走十步停一次，听头顶的动静。她把这套节奏写进了手上的小本子，命名为"三停两看"。</p>
+          <div class="journal-actions">
+            <button class="icon-btn like-btn" type="button" aria-label="给这篇手记点赞">♥ <span class="like-count">96</span></button>
+            <button class="icon-btn save-btn" type="button" aria-label="收藏这篇手记">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="journal-item" data-cat="cat" data-keywords="染尾喵 护主 靛青 尾巴">
+          <span class="date">2026.11.21 · 小雨 · 风险低</span>
+          <h3>染尾喵第一次把追兵引开</h3>
+          <p>染尾喵的尾巴原本是灰的，被苏玉用半罐旧墙漆涂成了靛青，走夜路时反而成了灯的替代。今天它在巷口故意露尾巴，把三只禽类引向东边空地，苏玉得以从西侧栅栏带走一箱蜡烛和一卷防水布。</p>
+          <div class="journal-actions">
+            <button class="icon-btn like-btn" type="button" aria-label="给这篇手记点赞">♥ <span class="like-count">204</span></button>
+            <button class="icon-btn save-btn" type="button" aria-label="收藏这篇手记">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="journal-item" data-cat="gear" data-keywords="装备 撬棍 胶带 头灯">
+          <span class="date">2026.11.18 · 多云 · 风险中</span>
+          <h3>一根撬棍的三种用法</h3>
+          <p>苏玉的撬棍除了撬门，还能撑住半塌的铁架、在墙面上敲出回音判断内部空洞。她配了一支泛黄的头灯，用胶带把灯圈包了三层，避免光柱太集中引来空中的目光。整套装备重量不足三公斤。</p>
+          <div class="journal-actions">
+            <button class="icon-btn like-btn" type="button" aria-label="给这篇手记点赞">♥ <span class="like-count">73</span></button>
+            <button class="icon-btn save-btn" type="button" aria-label="收藏这篇手记">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="journal-item" data-cat="route" data-keywords="河堤 窄桥 绕路 水位">
+          <span class="date">2026.11.14 · 晴 · 风险低</span>
+          <h3>河堤那条被遗忘的窄桥</h3>
+          <p>沿河堤走四百米能绕过主街的禽类聚集区，代价是桥面缺了两块板。苏玉把染尾喵放进背包侧袋，一手扶栏杆一手扶猫，过了桥才把它们放到地面上。录得三处可补给点：废配电箱、空药房后门、旧报刊亭。</p>
+          <div class="journal-actions">
+            <button class="icon-btn like-btn" type="button" aria-label="给这篇手记点赞">♥ <span class="like-count">64</span></button>
+            <button class="icon-btn save-btn" type="button" aria-label="收藏这篇手记">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="journal-item" data-cat="bird" data-keywords="禽类 巢 纸箱 燃料">
+          <span class="date">2026.11.09 · 阴 · 风险高</span>
+          <h3>纸箱堆里的巢，比想象中讲道理</h3>
+          <p>禽类在废弃纸箱间筑巢，护巢半径大约三步。苏玉发现只要不直线靠近，它们只会发出低频咕叫而不会扑击。她沿着箱堆外侧画了个半圆走完，捡回一整箱无标签蜡烛和半瓶工业酒精，算是这个冬天最走运的一次。</p>
+          <div class="journal-actions">
+            <button class="icon-btn like-btn" type="button" aria-label="给这篇手记点赞">♥ <span class="like-count">112</span></button>
+            <button class="icon-btn save-btn" type="button" aria-label="收藏这篇手记">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="journal-item" data-cat="cat" data-keywords="染尾喵 伤口 药 绷带">
+          <span class="date">2026.11.05 · 风 · 风险中</span>
+          <h3>给染尾喵换绷带的十分钟</h3>
+          <p>它在废弃市场里被翅尖擦到后腿，伤口不深但一直渗血。苏玉用半瓶生理盐水冲洗，剪开旧衬衣做绷带，缠的时候猫把爪子搭在她手腕上不动。这段等待期没有禽类靠近，两人顺利撤出。</p>
+          <div class="journal-actions">
+            <button class="icon-btn like-btn" type="button" aria-label="给这篇手记点赞">♥ <span class="like-count">158</span></button>
+            <button class="icon-btn save-btn" type="button" aria-label="收藏这篇手记">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="journal-item" data-cat="gear" data-keywords="背包 分层 雨布 收纳">
+          <span class="date">2026.10.31 · 小雨 · 风险低</span>
+          <h3>背包分层：把怕湿的东西放最下面还是最上面</h3>
+          <p>苏玉的看法：怕湿的放最靠近背部，因为那里有雨布盖着；硬的放外侧，防止挤压；食物单独用布袋装，避免气味外散。一整套收纳改完后，背包在石子路上的晃动感明显减弱。</p>
+          <div class="journal-actions">
+            <button class="icon-btn like-btn" type="button" aria-label="给这篇手记点赞">♥ <span class="like-count">51</span></button>
+            <button class="icon-btn save-btn" type="button" aria-label="收藏这篇手记">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-tip" id="emptyTip">没有匹配到相关手记，换个关键词或切换主题试试。</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="cast">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Characters</span>
+        <h2>角色图鉴：苏玉，和那只尾尖靛青的猫</h2>
+        <p>这两个名字构成了整本日常的全部主角。苏玉负责判断路线与承担风险，染尾喵负责提前发现动静并留下退路。以下档案整理了她们的装备偏好、行动习惯与相处方式。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=800&q=60" alt="苏玉在废弃街区穿行时背着旧帆布背包的侧影" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>苏玉 · 拾荒者</h3>
+            <p>二十六岁，习惯在天亮前两小时出门。她有一本越写越厚的小本子，记录每条街的禽类活动时段、可取水位和可用退路。她的原则是：宁可少拿，也不走没听清回声的路。</p>
+            <div class="badges"><span class="badge">判断优先</span><span class="badge blue">夜行者</span></div>
+            <div class="card-meta"><span>常驻区域：城西旧工业区</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=800&q=60" alt="尾巴被染成靛青色的猫在锈蚀水管旁抬头警戒" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>染尾喵 · 警戒搭档</h3>
+            <p>尾巴上的靛青是苏玉用旧墙漆涂的，后来成了它最醒目的标记。它不叫，只在危险临近时竖尾、压低身体。它擅长走窄缝、贴墙根，能比人早十几秒察觉屋顶的振翅声。</p>
+            <div class="badges"><span class="badge">早预警</span><span class="badge blue">不走直线</span></div>
+            <div class="card-meta"><span>特长：引开追兵 / 找退路</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=60" alt="夜色中亮着一支头灯的仓库入口与金属货架" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>三号仓库 · 常用据点</h3>
+            <p>屋顶有破洞，侧门门栓松动，南墙外有一条窄巷可以快速脱离。这里物资密度高但禽类睡得也早，所以苏玉总在清晨五点前抵达，用完就走，从不过夜。</p>
+            <div class="badges"><span class="badge">高密度物资</span><span class="badge blue">只能早访</span></div>
+            <div class="card-meta"><span>记录次数：34 次</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=60" alt="雾气中的河堤与断裂的窄桥，桥下是缓缓流动的河水" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>河堤窄桥 · 绕行线</h3>
+            <p>绕过主街的禽类聚集区，代价是两处缺板和三处松动栏杆。水位低的时候可以下到滩涂，水位高的时候只能贴着桥面走。染尾喵在这条线上很少紧张，说明这里的动静最少。</p>
+            <div class="badges"><span class="badge">低风险</span><span class="badge blue">需看水位</span></div>
+            <div class="card-meta"><span>耗时：约 22 分钟</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Analysis</span>
+        <h2>遭遇解析：为什么这类禽类总在同一个时段出现</h2>
+        <p>苏玉在四十二次记录里整理出一条经验：这些禽类并不喜欢追人，它们更在意自己的活动路线是否被打断。理解它们的规律，比跑得更快更有用。</p>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <div class="num">01</div>
+          <h3>时段规律</h3>
+          <p>清晨与傍晚是活动高峰，中午反而安静。苏玉把大部分拾荒安排在上午九点到十一点之间，这个时段的空域最干净。傍晚六点以后不进入主街，是她的硬性规则。</p>
+        </article>
+        <article class="guide-card">
+          <div class="num">02</div>
+          <h3>护巢半径</h3>
+          <p>只要不直线逼近巢位，禽类通常只会发出低频咕叫。绕弧线走、保持横向移动、不做突然抬手动作，可以把冲突概率压到最低。苏玉在纸箱堆那一次记录验证了这一点。</p>
+        </article>
+        <article class="guide-card">
+          <div class="num">03</div>
+          <h3>声音判断</h3>
+          <p>振翅声的方向比数量更重要。声音从正前方传来时，向侧后撤两步再走；声音从后上方传来时，立刻贴墙。染尾喵的竖尾往往比听到声音早三四秒。</p>
+        </article>
+        <article class="guide-card">
+          <div class="num">04</div>
+          <h3>光线控制</h3>
+          <p>强光会吸引注意，弱光会削弱判断。苏玉的头灯永远包三层胶带，让光柱散开成一片而不是一束。夜间通过开阔地时，她会关灯靠染尾喵的尾巴指引。</p>
+        </article>
+        <article class="guide-card">
+          <div class="num">05</div>
+          <h3>撤离顺序</h3>
+          <p>先固定物资，再确认退路，最后才移动。苏玉的说法是：手里东西再重，也不如脚下路清楚。她在三号仓库那次的撤离只用了四十秒，因为退路在进门时就已确认。</p>
+        </article>
+        <article class="guide-card">
+          <div class="num">06</div>
+          <h3>搭档配合</h3>
+          <p>染尾喵不负责搬运，只负责预警与诱开。两者分工明确时，苏玉可以专注在开门、清点和判断上。她从不喊它名字，只用手势和尾巴的摆动建立沟通。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="about">
+    <div class="wrap">
+      <div class="profile">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=60" alt="苏玉在窗边整理手记笔记本，桌上摆着头灯和撬棍" loading="lazy">
+        <div>
+          <h2>关于这本手记的来历</h2>
+          <p>最初它只是苏玉自己的备忘录：哪条街的水还能喝，哪个仓库的门能开，哪一段屋顶不能走。后来有人把这些纸页抄走，又补上自己的观察，慢慢成了现在的样子。</p>
+          <p>如今的《苏玉的挨禽日常染尾喵》每周更新一次，包含路线复盘、禽类遭遇分析与装备清单。所有内容都围绕同一个前提：在不确定的环境里，把每一次平安返回都记下来，下一次就会更稳。</p>
+          <div class="meta-row">
+            <span class="pill">每周更新</span>
+            <span class="pill">路线复盘</span>
+            <span class="pill">装备清单</span>
+            <span class="pill">同人投稿</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>常见问答</h2>
+        <p>关于这本日常手记的更新节奏、内容范围与参与方式，这里给出统一的回答。点击问题即可展开。</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">“挨禽”这个词是什么意思？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>是苏玉自己起的说法，指在禽类活跃的区域里被它们盯上、追着绕路的那些时刻。她把这个过程写得很细，因为每一次被追都对应一条可以重走的安全路线。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">染尾喵的尾巴为什么是靛青色？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>苏玉用半罐旧墙漆给它涂的，原本是为了夜里能看见它在哪。后来这个颜色成了它的标志，也成了这本手记名字里最常被记住的部分。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">手记里的路线可以直接照着走吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>每条路线都标注了日期、天气与风险等级。苏玉建议先看最近的两次记录再决定，因为禽类的活动时段和巢位会随时间变化，过期的记录只适合当参考。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">可以投稿自己的遭遇记录吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。页面底部与上方都设有投稿入口，写下时段、地点特征、禽类反应和撤离方式四项，就会被整理进下一期手记。文字长短不限，细节越具体越好。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">更新频率是怎样的？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>正常情况每周三更新一条主要手记，周末补充装备或问答内容。遇到大范围天气变化时，会额外增加一条路线提醒，说明当天哪些区域不宜进入。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="talk">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Community</span>
+        <h2>读者留言与同行记录</h2>
+        <p>把你的遭遇写下来，或者只是说一句今天的路走得顺不顺。留言会即时显示在本页，也可以对不当内容提交举报。</p>
+      </div>
+
+      <div class="comment-box">
+        <h3>写下你的记录</h3>
+        <div class="comment-row">
+          <label for="cName" class="skip">昵称</label>
+          <input id="cName" type="text" placeholder="你的昵称，例如：旧工业区的小周" maxlength="24">
+          <label for="cText" class="skip">留言内容</label>
+          <textarea id="cText" placeholder="时段、地点特征、禽类反应、撤离方式——四样写清楚就够了。" maxlength="400"></textarea>
+        </div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem;">
+          <button class="btn btn-primary" id="sendComment" type="button">发布留言</button>
+          <button class="btn btn-ghost" id="openSubmit" type="button" style="color:var(--brand);border-color:var(--line);background:#f2f6fb;">投稿入口</button>
+        </div>
+
+        <div class="comment-list" id="commentList">
+          <div class="comment-item">
+            <b>旧工业区的小周</b><span>2026-11-29</span>
+            <p>按三停两看走了一遍纸箱堆外侧，果然只有咕叫没有扑击，带回来两瓶酒精，谢谢苏玉的记录。</p>
+            <button class="report-link" type="button">举报</button>
+          </div>
+          <div class="comment-item">
+            <b>河堤补板人</b><span>2026-11-26</span>
+            <p>窄桥西侧第二块板我补了，用的旧门框木料，走过去稳当多了。染尾喵要是再走那条线，可以放心一点。</p>
+            <button class="report-link" type="button">举报</button>
+          </div>
+          <div class="comment-item">
+            <b>夜行灯</b><span>2026-11-22</span>
+            <p>头灯包三层胶带的建议太有用了，以前总被头顶的东西盯着，现在把光散开之后就安静多了。</p>
+            <button class="report-link" type="button">举报</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.6rem;display:flex;gap:.7rem;flex-wrap:wrap;">
+        <button class="btn btn-ghost" id="copyLink" type="button" style="color:var(--brand);border-color:var(--line);background:#f2f6fb;">复制本页链接</button>
+        <button class="btn btn-ghost" id="shareBtn" type="button" style="color:var(--brand);border-color:var(--line);background:#f2f6fb;">分享给同行者</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>苏玉的挨禽日常染尾喵</h4>
+        <p>一本记录废土城郊拾荒、禽类遭遇与日常配合的手记。苏玉负责判断，染尾喵负责预警，剩下的交给耐心和自己的两条腿。</p>
+        <p>更新于 2026 年 12 月，每周围绕路线、装备与遭遇解析持续补充。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#journal">日常手记</a></li>
+          <li><a href="#cast">角色图鉴</a></li>
+          <li><a href="#guide">遭遇解析</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#talk">读者留言</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li><a href="#talk">写下你的路线记录</a></li>
+          <li><a href="#journal">按主题检索手记</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 苏玉的挨禽日常染尾喵 · 内容为原创日常设定整理</span>
+      <span>页面内容持续更新中</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <h3 id="submitTitle">投稿入口</h3>
+    <p>把你的遭遇记录写下来，四项齐全就会被整理进下一期手记。</p>
+    <div class="field"><label for="sTitle">记录标题</label><input id="sTitle" type="text" placeholder="例如：雨天市场东口的护巢绕行"></div>
+    <div class="field"><label for="sTime">时段与天气</label><input id="sTime" type="text" placeholder="例如：上午十点，小雨"></div>
+    <div class="field"><label for="sBody">内容描述</label><textarea id="sBody" rows="4" placeholder="地点特征、禽类反应、撤离方式……"></textarea></div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+      <button class="btn btn-primary" id="sendSubmit" type="button">提交记录</button>
+      <button class="modal-close" id="closeSubmit" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 1. 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  siteNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.textContent = '☰ 菜单';
+    });
+  });
+
+  /* 2. 手记筛选 + 搜索 */
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('#journalList .journal-item'));
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    items.forEach(function(item){
+      var cat = item.getAttribute('data-cat');
+      var kw = (item.getAttribute('data-keywords') || '');
+      var text = (item.textContent + kw).toLowerCase();
+      var matchCat = (currentFilter === 'all') || (cat === currentFilter);
+      var matchQ = (q === '') || text.indexOf(q) > -1;
+      var show = matchCat && matchQ;
+      item.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 3. 点赞 / 收藏状态切换 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        countEl.textContent = n - 1;
+      }else{
+        btn.classList.add('liked');
+        countEl.textContent = n + 1;
+        showToast('已点赞，感谢同行');
+      }
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.classList.contains('saved')){
+        btn.classList.remove('saved');
+        btn.textContent = '☆ 收藏';
+      }else{
+        btn.classList.add('saved');
+        btn.textContent = '★ 已收藏';
+        showToast('已加入收藏夹');
+      }
+    });
+  });
+
+  /* 4. FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded', 'true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* 5. 留言发布 + 举报反馈 */
+  var cName = document.getElementById('cName');
+  var cText = document.getElementById('cText');
+  var commentList = document.getElementById('commentList');
+  var sendComment = document.getElementById('sendComment');
+
+  function bindReport(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.closest('.comment-item');
+      var who = box.querySelector('b') ? box.querySelector('b').textContent : '该留言';
+      if(box.querySelector('.report-done')){
+        showToast('该留言已提交举报');
+        return;
+      }
+      var span = document.createElement('span');
+      span.className = 'report-done';
+      span.style.cssText = 'display:inline-block;margin-left:.6rem;font-size:.76rem;color:#c2442a;';
+      span.textContent = '已举报';
+      btn.parentNode.appendChild(span);
+      btn.disabled = true;
+      btn.style.color = '#b9c2ce';
+      showToast('已收到对「' + who + '」的举报反馈');
+    });
+  }
+  document.querySelectorAll('.report-link').forEach(bindReport);
+
+  sendComment.addEventListener('click', function(){
+    var name = cName.value.trim();
+    var text = cText.value.trim();
+    if(!name){ showToast('请先填写昵称'); cName.focus(); return; }
+    if(text.length < 6){ showToast('内容至少写六个字'); cText.focus(); return; }
+    var today = new Date(2026, 11, 3);
+    var ds = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
+
+    var item = document.createElement('div');
+    item.className = 'comment-item';
+    var b = document.createElement('b'); b.textContent = name;
+    var s = document.createElement('span'); s.textContent = ds;
+    var p = document.createElement('p'); p.textContent = text;
+    var rb = document.createElement('button');
+    rb.className = 'report-link'; rb.type = 'button'; rb.textContent = '举报';
+
+    item.appendChild(b); item.appendChild(s); item.appendChild(p); item.appendChild(rb);
+    commentList.insertBefore(item, commentList.firstChild);
+    bindReport(rb);
+
+    cText.value = '';
+    showToast('留言已发布');
+  });
+
+  /* 6. 投稿弹窗 */
+  var submitModal = document.getElementById('submitModal');
+  var openSubmit = document.getElementById('openSubmit');
+  var closeSubmit = document.getElementById('closeSubmit');
+  var sendSubmit = document.getElementById('sendSubmit');
+
+  openSubmit.addEventListener('click', function(){
+    submitModal.classList.add('show');
+    document.getElementById('sTitle').focus();
+  });
+  closeSubmit.addEventListener('click', function(){ submitModal.classList.remove('show'); });
+  submitModal.addEventListener('click', function(e){
+    if(e.target === submitModal) submitModal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') submitModal.classList.remove('show');
+  });
+  sendSubmit.addEventListener('click', function(){
+    var t = document.getElementById('sTitle').value.trim();
+    if(!t){ showToast('请先填写记录标题'); return; }
+    submitModal.classList.remove('show');
+    document.getElementById('sTitle').value = '';
+    document.getElementById('sTime').value = '';
+    document.getElementById('sBody').value = '';
+    showToast('投稿已提交，将在整理后发布');
+  });
+
+  /* 7. 复制链接 / 分享提示 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏');
+      });
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制');
+    }
+  });
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    showToast('分享提示：把本页链接发给同行者，可以一起对照路线');
+  });
+
+  /* 8. 回到顶部 + 导航高亮 */
+  var toTop = document.getElementById('toTop');
+  var sections = ['top','journal','cast','guide','faq','talk','about'].map(function(id){
+    return document.getElementById(id);
+  }).filter(Boolean);
+
+  function onScroll(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+
+    var pos = window.scrollY + 140;
+    var currentId = 'top';
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos) currentId = sec.id;
+    });
+    document.querySelectorAll('.site-nav a').forEach(function(a){
+      var href = a.getAttribute('href');
+      a.classList.toggle('is-active', href === '#' + currentId);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "#website",
+      "name": "苏玉的挨禽日常染尾喵",
+      "url": "",
+      "description": "原创废土生存题材角色日常设定集，收录苏玉与染尾喵的拾荒手记、禽类遭遇日志、装备图鉴与同人创作投稿入口。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Brand",
+      "@id": "#brand",
+      "name": "苏玉的挨禽日常染尾喵",
+      "description": "以苏玉与染尾喵为主角的原创废土生存日常记录品牌，持续更新路线复盘、禽类遭遇解析与装备清单。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "“挨禽”这个词是什么意思？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "是苏玉自己起的说法，指在禽类活跃的区域里被它们盯上、追着绕路的那些时刻。每一次被追都对应一条可以重走的安全路线。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "染尾喵的尾巴为什么是靛青色？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "苏玉用半罐旧墙漆给它涂的，原本是为了夜里能看见它在哪，后来这个颜色成了它的标志。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手记里的路线可以直接照着走吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每条路线都标注了日期、天气与风险等级，建议先看最近的两次记录再决定，因为禽类的活动时段和巢位会随时间变化。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
